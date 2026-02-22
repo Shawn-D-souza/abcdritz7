@@ -5,12 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ABCD Community | No-Code Revolution</title>
-    <!-- Modern Typography: Syne for impactful headers, Inter for readable body -->
+    <!-- Modern Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@400;600;700;800&display=swap"
         rel="stylesheet">
+    <!-- Favicons -->
+    <link href="https://framerusercontent.com/images/jYhsKWiySJBNjQdjE9GjI0ycs4.png" rel="icon"
+        media="(prefers-color-scheme: light)">
+    <link href="https://framerusercontent.com/images/jYhsKWiySJBNjQdjE9GjI0ycs4.png" rel="icon"
+        media="(prefers-color-scheme: dark)">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -21,14 +27,21 @@
 
     <nav class="navbar glass">
         <div class="container nav-container">
-            <a href="#" class="logo">ABCD<span class="dot">.</span></a>
+            <a href="#home" class="logo">
+                <img src="logo.jpg" alt="ABCD Logo" style="height: 40px; width: auto; border-radius: 50%;">
+            </a>
             <ul class="nav-links">
-                <li><a href="#about">About</a></li>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#journey">Journey</a></li>
                 <li><a href="#features">Features</a></li>
-                <li><a href="#resources">Resources</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#automations">AI</a></li>
+                <li><a href="#perks">Perks</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#join">Join</a></li>
+                <li><a href="#faq">FAQ</a></li>
             </ul>
-            <a href="#join" class="btn btn-primary">Join Now</a>
+            <a href="https://wa.me/message/RVQXUI35RJO4J1" target="_blank" class="btn btn-primary">Join Now</a>
             <div class="hamburger">
                 <div class="line"></div>
                 <div class="line"></div>
@@ -38,120 +51,608 @@
     </nav>
 
     <main>
+        <!-- Hero Section -->
         <section class="hero" id="home">
             <div class="container hero-container">
                 <div class="hero-content" data-animate="fade-up">
-                    <span class="badge">The No-Code Revolution</span>
-                    <h1 class="hero-title">Bring your ideas to life—<br /> <span class="text-gradient">No code
-                            required.</span></h1>
-                    <p class="hero-subtitle">Whether you’re a creator, entrepreneur, or developer, our community
-                        provides the resources, support, and network you need.</p>
+                    <span class="badge">New & Growing Community</span>
+                    <h1 class="hero-title">Anybody Can Design Develop <br /><span class="text-gradient">Deploy</span>
+                    </h1>
+                    <p class="hero-subtitle">Whether you're a creator, entrepreneur, or problem-solver, our community
+                        helps you transform raw ideas into intelligent systems—powered by no-code tools and AI
+                        automation.</p>
                     <div class="hero-cta">
-                        <a href="#join" class="btn btn-primary btn-lg">Join the Community</a>
-                        <a href="#features" class="btn btn-secondary btn-lg">Discover More</a>
+                        <a href="https://wa.me/message/RVQXUI35RJO4J1" target="_blank"
+                            class="btn btn-primary btn-lg shine-effect">Join the Community</a>
+                        <a href="#journey" class="btn btn-secondary btn-lg">View Journey</a>
                     </div>
                 </div>
                 <div class="hero-visual" data-animate="fade-left">
                     <div class="glass-card main-card">
                         <div class="card-header">
                             <div class="mac-buttons">
-                                <span class="close"></span>
-                                <span class="minimize"></span>
-                                <span class="maximize"></span>
+                                <span class="close"></span><span class="minimize"></span><span class="maximize"></span>
                             </div>
-                            <span class="card-title">ABCD Workspace</span>
+                            <span class="card-title">Live Preview</span>
                         </div>
                         <div class="card-body">
-                            <div class="mock-code">
+                            <div class="mock-code hidden-mobile">
+                                <div class="line"><span class="keyword">import</span> { <span
+                                        class="class">Community</span> } <span class="keyword">from</span> <span
+                                        class="value">'@abcd/core'</span>;</div>
+                                <div class="line"><span class="keyword">import</span> { <span
+                                        class="class">AIAgents</span>, <span class="class">NoCode</span> } <span
+                                        class="keyword">from</span> <span class="value">'@abcd/tools'</span>;</div>
+                                <br>
                                 <div class="line"><span class="keyword">const</span> <span
-                                        class="variable">community</span> = <span class="keyword">new</span> <span
-                                        class="class">Future</span>();</div>
-                                <div class="line"><span class="variable">community</span>.<span
-                                        class="method">build</span>({</div>
-                                <div class="line indent"><span class="property">ideas</span>: <span
-                                        class="value">"limitless"</span>,</div>
-                                <div class="line indent"><span class="property">code</span>: <span
-                                        class="value">"zero"</span></div>
+                                        class="variable">builder</span> = <span class="keyword">new</span> <span
+                                        class="class">Community</span>({</div>
+                                <div class="line indent"><span class="property">name</span>: <span
+                                        class="value">"ABCD"</span>,</div>
+                                <div class="line indent"><span class="property">stack</span>: [<span
+                                        class="class">NoCode</span>, <span class="class">AIAgents</span>],</div>
+                                <div class="line indent"><span class="property">status</span>: <span class="value">"Live
+                                        & Growing"</span></div>
                                 <div class="line">});</div>
+                                <br>
+                                <div class="line"><span class="comment">// Transform raw ideas into intelligent
+                                        systems</span></div>
+                                <div class="line"><span class="variable">builder</span>.<span
+                                        class="method">deployAutomations</span>();</div>
+                                <span class="cursor"></span>
                             </div>
-                            <div class="mock-stats">
+                            <div class="mock-stats mt-4">
                                 <div class="stat-circle">
                                     <svg viewBox="0 0 36 36" class="circular-chart">
                                         <defs>
-                                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="0%">
                                                 <stop offset="0%" stop-color="#6366f1" />
                                                 <stop offset="100%" stop-color="#d946ef" />
                                             </linearGradient>
                                         </defs>
-                                        <path class="circle-bg"
-                                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                                        <path class="circle" stroke-dasharray="85, 100"
-                                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <path class="circle-bg" d="M18 2.0845
+                                            a 15.9155 15.9155 0 0 1 0 31.831
+                                            a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <path class="circle" stroke-dasharray="85, 100" d="M18 2.0845
+                                            a 15.9155 15.9155 0 0 1 0 31.831
+                                            a 15.9155 15.9155 0 0 1 0 -31.831" style="stroke: url(#gradient2);" />
                                     </svg>
-                                    <span class="stat-value">85%</span>
+                                    <div class="stat-value">85%</div>
                                 </div>
-                                <div class="stat-bars">
-                                    <div class="bar" style="height: 40%"></div>
-                                    <div class="bar" style="height: 70%"></div>
-                                    <div class="bar" style="height: 50%"></div>
-                                    <div class="bar" style="height: 90%"></div>
+                                <div class="stat-info">
+                                    <h4>Deploy Success</h4>
+                                    <p>Zero errors detected</p>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="glass-card floating-card card-1">
-                        <div class="icon-box">🚀</div>
-                        <div>
-                            <h4>Launch Faster</h4>
-                            <p>Ship in days, not months.</p>
-                        </div>
-                    </div>
-                    <div class="glass-card floating-card card-2">
-                        <div class="icon-box">🤝</div>
+                    <!-- Floating asset cards representing tools -->
+                    <div class="glass-card floating-card card-1 img-float">
+                        <div class="icon-box">🌟</div>
                         <div>
                             <h4>Top Network</h4>
                             <p>Connect with experts.</p>
                         </div>
                     </div>
+                    <div class="glass-card floating-card card-2">
+                        <div class="icon-box">⚡</div>
+                        <div>
+                            <h4>N8N Series</h4>
+                            <p>Build automations</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="features" id="features">
+        <!-- Journey Section -->
+        <section class="section journey-section" id="journey">
             <div class="container">
-                <div class="section-header" data-animate="fade-up">
-                    <h2>Everything you need. <br /><span class="text-gradient">In one place.</span></h2>
-                    <p>Join our vibrant community of agency owners, students, and developers and discover the endless
-                        possibilities of no-code technology.</p>
+                <div class="section-header text-center" data-animate="fade-up">
+                    <span class="badge">Follow along</span>
+                    <h2>Our 1000 days <span class="text-gradient">Journey so far</span></h2>
                 </div>
+
+                <div class="timeline">
+                    <!-- Phase 1 -->
+                    <div class="timeline-item default-box" data-animate="fade-up">
+                        <div class="timeline-content glass card-hover flex-row">
+                            <div class="text-content">
+                                <h3>Phase 1: 100 days of<br /><span class="text-primary">Bubble Development</span></h3>
+                                <p>In this phase we immersed ourselves in the world of no-code, building real products
+                                    using Bubble. From simple tools to complex dashboards, this phase helped us
+                                    understand what’s possible when creativity meets a powerful visual development
+                                    platform. We shared our learnings, wins, and failures—so others could skip the
+                                    guesswork and start building faster.</p>
+                            </div>
+                            <div class="img-content tilt">
+                                <img src="https://framerusercontent.com/images/fhy0wH3fcpt7zhxpYxBapx81HA.jpeg?width=900&height=1046"
+                                    alt="Phase 1">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Phase 2 -->
+                    <div class="timeline-item default-box" data-animate="fade-up">
+                        <div class="timeline-content glass card-hover flex-row reverse">
+                            <div class="text-content">
+                                <h3>Phase 2: 21 days of<br /><span class="text-secondary">Automation Tools</span></h3>
+                                <p>In this phase we explored how to automate everyday workflows using tools like Zapier,
+                                    Make, and n8n. This sprint was all about multiplying productivity without writing a
+                                    single line of code. We created use-cases for creators, founders, and teams to make
+                                    their processes smoother, leaner, and smarter.</p>
+                            </div>
+                            <div class="img-content tilt reverse">
+                                <img src="https://framerusercontent.com/images/n2hHgSqWhonn4cgK0V4xTiSWE.jpg?width=1280&height=720"
+                                    alt="Phase 2">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Phase 3 -->
+                    <div class="timeline-item default-box" data-animate="fade-up">
+                        <div class="timeline-content glass card-hover flex-row">
+                            <div class="text-content">
+                                <h3>Phase 3: 125 days of<br /><span class="text-accent">Exploring AI Tools</span></h3>
+                                <p>This leg of the journey was about diving into the evolving AI ecosystem. From
+                                    generative AI tools and productivity enhancers to prompt engineering and agent
+                                    workflows, we tested, documented, and shared over 100 tools. Our goal? Help people
+                                    integrate AI into their daily and professional lives meaningfully.</p>
+                            </div>
+                            <div class="img-content tilt">
+                                <img src="https://framerusercontent.com/images/1pF7VMcGgnHU0TI7Bdyd9nmuk.png?width=1080&height=1078"
+                                    alt="Phase 3">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Current Series -->
+                    <div class="timeline-item default-box hero-gradient-card" data-animate="scale-up">
+                        <div class="timeline-content hero-glow flex-row align-center">
+                            <div class="text-content w-50" style="text-align: left; padding-right: 2rem;">
+                                <span class="badge light">Current Series</span>
+                                <h2 class="mt-2 text-gradient" style="font-size: 2.5rem;">AI Agents</h2>
+                                <p class="mt-4" style="font-size: 1.1rem;">Right now, we’re focused on building
+                                    autonomous systems
+                                    using AI agents, supercharged with the power of n8n. This is where things get
+                                    wild—automated lead gen, research bots, personal CRMs, and so much more. We’re
+                                    documenting everything so you can build your own AI assistant, one step at a time.
+                                </p>
+                                <br>
+                                <a href="https://www.youtube.com/@ritz7hq/videos" target="_blank"
+                                    class="btn btn-primary glow-button mt-2">Watch Now</a>
+                            </div>
+                            <div class="img-content w-50 flex-row justify-center">
+                                <img src="https://framerusercontent.com/images/p6MDCbYrMt1jC3SBWo5iKlOB58.gif?width=720&height=1280"
+                                    alt="AI Agents Demo" class="gif-preview shadow-md" style="max-width: 280px;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features / Offerings Section -->
+        <section class="section features" id="features">
+            <div class="container">
+                <div class="section-header text-center" data-animate="fade-up">
+                    <span class="badge">Features</span>
+                    <h2>What Our Community <span class="text-gradient">Offers</span></h2>
+                    <p>As a growing community, we’re committed to providing a space where you can learn, collaborate,
+                        and achieve your goals with no-code tools.</p>
+                </div>
+                <!-- Grid layout based on text extracted -->
                 <div class="feature-grid">
                     <div class="feature-card glass" data-animate="fade-up" data-delay="100">
-                        <div class="feature-icon">🎓</div>
-                        <h3>For Students</h3>
-                        <p>Learn the skills of tomorrow without writing a single line of code. Build real-world
-                            projects.</p>
+                        <div class="feature-icon">💬</div>
+                        <h3>Interactive WhatsApp Group</h3>
+                        <p>Share the most exciting live projects, internships, and job opportunities with your peers.
+                        </p>
                     </div>
                     <div class="feature-card glass" data-animate="fade-up" data-delay="200">
-                        <div class="feature-icon">💼</div>
-                        <h3>For Entrepreneurs</h3>
-                        <p>Validate ideas quickly. Build MVPs and launch your startup at a fraction of the cost.</p>
+                        <div class="feature-icon">📅</div>
+                        <h3>Weekly Discussions</h3>
+                        <p>Help your peers to learn in demand skills and get internship opportunity from affiliated
+                            organizations.</p>
                     </div>
                     <div class="feature-card glass" data-animate="fade-up" data-delay="300">
-                        <div class="feature-icon">🏢</div>
-                        <h3>For Agencies</h3>
-                        <p>Scale your operations, deliver projects faster, and empower your clients with modern tools.
+                        <div class="feature-icon">🎁</div>
+                        <h3>Exclusive events & resources</h3>
+                        <p>Guide your colleague, friends and peers to join the webinar for Certificate and Internship.
                         </p>
+                    </div>
+                    <div class="feature-card glass" data-animate="fade-up" data-delay="400">
+                        <div class="feature-icon">🎓</div>
+                        <h3>Webinars and Workshops</h3>
+                        <p>Learn from experts and deepen your knowledge with interactive sessions.</p>
+                    </div>
+                    <div class="feature-card glass" data-animate="fade-up" data-delay="500">
+                        <div class="feature-icon">🤝</div>
+                        <h3>Collaborative Projects</h3>
+                        <p>Join forces with other members to build something amazing and showcase your work.</p>
+                    </div>
+                    <div class="feature-card glass" data-animate="fade-up" data-delay="600">
+                        <div class="feature-icon">👑</div>
+                        <h3>Member-Led Initiatives</h3>
+                        <p>Take the lead on discussions, events, or projects—your ideas matter.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="banner" id="join">
+        <!-- Go Beyond AI Section -->
+        <section class="section automations-section" id="automations">
             <div class="container">
-                <div class="banner-box glass" data-animate="scale-up">
-                    <h2>Ready to start your journey?</h2>
-                    <p>Join thousands of builders shaping the future of the internet.</p>
-                    <a href="mailto:abcd@ritz7.com" class="btn btn-primary btn-lg shine-effect">Get Started Now</a>
+                <div class="hero-gradient-card flex-row align-center glass p-8 gap-8" data-animate="scale-up">
+                    <div class="text-content w-50">
+                        <span class="badge">Go Beyond</span>
+                        <h2 class="mb-4">Automate with AI Agents or Next-Level No-Code</h2>
+                        <p class="mb-4">Discover how AI is transforming the no-code space. From smart chatbots to
+                            automated decision-making—AI agents help you build faster, smarter, and more efficiently.
+                        </p>
+                        <ul class="check-list mt-4">
+                            <li><span class="checkmark">✓</span> <strong>Automate repetitive tasks:</strong> Free up
+                                your time by turning manual workflows into seamless automations.</li>
+                            <li><span class="checkmark">✓</span> <strong>Build responsive AI flows:</strong> Design
+                                smart chatbots that understand intent and provide context.</li>
+                            <li><span class="checkmark">✓</span> <strong>Respond intelligently:</strong> Process data in
+                                real-time and respond automatically with precision.</li>
+                        </ul>
+                    </div>
+                    <div class="img-content w-50">
+                        <img src="https://framerusercontent.com/images/xbGNfnhl9oaoHnfhNdUhUzJzRY.png?width=3840&height=1326"
+                            alt="AI Code Mockup" class="w-100 rounded shadow-md">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Perks & Resources Section -->
+        <section class="section perks-section" id="perks">
+            <div class="container">
+                <div class="section-header text-center" data-animate="fade-up">
+                    <span class="badge">Discover</span>
+                    <h2>Perks & <span class="text-gradient">Resources</span></h2>
+                    <p class="max-w-800 mx-auto">Join our No-Code Community and gain access to a wide range of tangible
+                        perks and benefits. From exclusive resources to networking opportunities and discounts.</p>
+                </div>
+
+                <!-- Repeating blocks -->
+                <div class="perk-grid" data-animate="fade-up">
+                    <div class="text-perk-card glass">
+                        <div class="feature-icon" style="font-size: 2rem; padding: 12px; margin-bottom: 1rem;">🌐</div>
+                        <h3>Networking with Industry Leaders</h3>
+                        <p>Gain direct access to experienced professionals and tech founders who are shaping the
+                            future—perfect for collaborations, partnerships, or simply learning from the best.</p>
+                    </div>
+                    <div class="text-perk-card glass">
+                        <div class="feature-icon" style="font-size: 2rem; padding: 12px; margin-bottom: 1rem;">🚀</div>
+                        <h3>Early Access & Opportunities</h3>
+                        <p>Be the first to try new products, get beta invites, and discover job or freelance
+                            opportunities before they’re public—straight from within the community.</p>
+                    </div>
+                    <div class="text-perk-card glass">
+                        <div class="feature-icon" style="font-size: 2rem; padding: 12px; margin-bottom: 1rem;">🤝</div>
+                        <h3>Expand your network</h3>
+                        <p>Surround yourself with ambitious developers, designers, and builders who share your drive
+                            to build the future.</p>
+                    </div>
+                    <div class="text-perk-card glass">
+                        <div class="feature-icon" style="font-size: 2rem; padding: 12px; margin-bottom: 1rem;">🎓</div>
+                        <h3>Mentorship Programs</h3>
+                        <p>Join structured mentorship programs and informal peer support circles to accelerate your
+                            personal and professional development.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="section team-section" id="team">
+            <div class="container">
+                <div class="section-header text-center" data-animate="fade-up">
+                    <span class="badge">Our Team</span>
+                    <h2>People Behind the <span class="text-gradient">Scenes</span></h2>
+                    <p class="max-w-800 mx-auto">Founded by passionate no-code enthusiasts, our community started with a
+                        small group of innovators. We’re opening our doors to anyone eager to explore no-code
+                        development.</p>
+                </div>
+                <div class="team-grid">
+                    <div class="team-card" data-animate="fade-up" data-delay="100">
+                        <div class="team-img-wrapper"><img
+                                src="https://framerusercontent.com/images/zrHP9PL6AygsdwmfAQLM1G5yN0.png?width=304&height=542"
+                                alt="Ritesh"></div>
+                        <div class="team-info">
+                            <h4>Ritesh Hegde</h4>
+                            <p>Visionary Lead</p>
+                        </div>
+                    </div>
+                    <div class="team-card" data-animate="fade-up" data-delay="200">
+                        <div class="team-img-wrapper"><img
+                                src="https://framerusercontent.com/images/3nFkCWFy1PXQQqBZBfoMZJd7c.png?width=1216&height=2168"
+                                alt="Meghana"></div>
+                        <div class="team-info">
+                            <h4>Meghana</h4>
+                            <p>Operations Lead</p>
+                        </div>
+                    </div>
+                    <div class="team-card" data-animate="fade-up" data-delay="300">
+                        <div class="team-img-wrapper"><img
+                                src="https://framerusercontent.com/images/s9k6FMztxOrcdcQGPrdgTFmQ9fQ.png?width=1216&height=2168"
+                                alt="Akhil"></div>
+                        <div class="team-info">
+                            <h4>Akhil</h4>
+                            <p>Content Strategist</p>
+                        </div>
+                    </div>
+                    <div class="team-card" data-animate="fade-up" data-delay="400">
+                        <div class="team-img-wrapper"><img
+                                src="https://framerusercontent.com/images/1CcfK18NKCdRPtkE9Y2k0ebsZow.png?width=1216&height=2168"
+                                alt="Samskruth"></div>
+                        <div class="team-info">
+                            <h4>Samskruth</h4>
+                            <p>No-Code Alchemist</p>
+                        </div>
+                    </div>
+                    <div class="team-card" data-animate="fade-up" data-delay="500">
+                        <div class="team-img-wrapper"><img
+                                src="https://framerusercontent.com/images/DEJDMp7pqIhuVZjMYwCbPtPIjk.png?width=1216&height=2168"
+                                alt="Anoop"></div>
+                        <div class="team-info">
+                            <h4>Anoop</h4>
+                            <p>Innovation Coder</p>
+                        </div>
+                    </div>
+                    <div class="team-card" data-animate="fade-up" data-delay="600">
+                        <div class="team-img-wrapper"><img
+                                src="https://framerusercontent.com/images/VEvH5snmtTZS3wN2muIsMKeCHEA.png?width=1216&height=2168"
+                                alt="Tushar"></div>
+                        <div class="team-info">
+                            <h4>Tushar</h4>
+                            <p>Visual Storyteller</p>
+                        </div>
+                    </div>
+                    <div class="team-card" data-animate="fade-up" data-delay="700">
+                        <div class="team-img-wrapper"><img
+                                src="https://framerusercontent.com/images/06IqSnqP1Tl4xwPtwmSIHPZDe4.png?width=1216&height=2168"
+                                alt="Ajay"></div>
+                        <div class="team-info">
+                            <h4>Ajay</h4>
+                            <p>Creative Designer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials (Marquee approach) -->
+        <section class="section testimonials" id="testimonials">
+            <div class="container overflow-hidden">
+                <div class="section-header text-center" data-animate="fade-up">
+                    <span class="badge">Wall of Love</span>
+                    <h2>Loved by <span class="text-gradient">creators & Founders</span></h2>
+                </div>
+                <!-- Scrolling marquee container -->
+                <div class="marquee-scroller mt-4" data-animate="fade-up">
+                    <div class="marquee-content">
+                        <!-- Card 1 -->
+                        <div class="testimonial-card glass">
+                            <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Must-Join Community</h4>
+                            <div class="quote">"I've gained so much from the No-Code community. I now manage and track
+                                client work efficiently using No-Code tools."</div>
+                            <div class="user-row mt-4">
+                                <img src="https://framerusercontent.com/images/btvTTTvL35UPCDNABW6EWvVWVWg.png?width=512&height=512"
+                                    class="avatar" alt="Avatar">
+                                <div><strong>Richitha Roy</strong></div>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="testimonial-card glass">
+                            <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Perfect for Beginners</h4>
+                            <div class="quote">"This has led to the emergence of a number of no-code communities, which
+                                provide a wealth of resources and support for people who are new to no-code.one such
+                                community I came across is of ABCD."</div>
+                            <div class="user-row mt-4">
+                                <img src="https://framerusercontent.com/images/FvPuldUJhY3tgZRmU779QEugdA.png?width=512&height=383"
+                                    class="avatar" alt="Avatar">
+                                <div><strong>Surya Prakash Tiwari</strong></div>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="testimonial-card glass">
+                            <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Supportive and Inspiring</h4>
+                            <div class="quote">"The NoCode Community is a vibrant hub for innovation, empowering
+                                individuals to create tech solutions without traditional coding."</div>
+                            <div class="user-row mt-4">
+                                <img src="https://framerusercontent.com/images/RO399c2OSYhY7Cjsd0RJgt4sA4c.png?width=512&height=512"
+                                    class="avatar" alt="Avatar">
+                                <div><strong>Shivansh Tiwari</strong></div>
+                            </div>
+                        </div>
+                        <!-- Card 4 -->
+                        <div class="testimonial-card glass">
+                            <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Fun learning!</h4>
+                            <div class="quote">"Finally, a community where I actually learnt something and had fun in
+                                the process. Amazing Cohort!"</div>
+                            <div class="user-row mt-4">
+                                <img src="https://framerusercontent.com/images/Pht596bGOogp56VJLBFuaq2CQ.png?width=768&height=1024"
+                                    class="avatar" alt="Avatar">
+                                <div><strong>Abhilash KB</strong></div>
+                            </div>
+                        </div>
+                        <!-- Card 5 (Duplicated for seamless scroll) -->
+                        <div class="testimonial-card glass">
+                            <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Helped save time</h4>
+                            <div class="quote">"Being part of the no-code community has made a real difference in my
+                                role in real estate. It's helped me simplify tasks and handle clients better."</div>
+                            <div class="user-row mt-4">
+                                <img src="https://framerusercontent.com/images/4lNQaSIOhfRXnUbRnVvwkluUDrs.png?width=768&height=1024"
+                                    class="avatar" alt="Avatar">
+                                <div><strong>Smrithi</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="marquee-content" aria-hidden="true">
+                        <!-- Duplicated Cards for Infinite Loop -->
+                        <div class="testimonial-card glass">
+                            <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Must-Join Community</h4>
+                            <div class="quote">"I've gained so much from the No-Code community. I now manage and track
+                                client work efficiently using No-Code tools."</div>
+                            <div class="user-row mt-4">
+                                <img src="https://framerusercontent.com/images/btvTTTvL35UPCDNABW6EWvVWVWg.png?width=512&height=512"
+                                    class="avatar" alt="Avatar">
+                                <div><strong>Richitha Roy</strong></div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card glass">
+                            <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Perfect for Beginners</h4>
+                            <div class="quote">"This has led to the emergence of a number of no-code communities, which
+                                provide a wealth of resources and support for people who are new to no-code.one such
+                                community I came across is of ABCD."</div>
+                            <div class="user-row mt-4">
+                                <img src="https://framerusercontent.com/images/FvPuldUJhY3tgZRmU779QEugdA.png?width=512&height=383"
+                                    class="avatar" alt="Avatar">
+                                <div><strong>Surya Prakash Tiwari</strong></div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card glass">
+                            <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Supportive and Inspiring</h4>
+                            <div class="quote">"The NoCode Community is a vibrant hub for innovation, empowering
+                                individuals to create tech solutions without traditional coding."</div>
+                            <div class="user-row mt-4">
+                                <img src="https://framerusercontent.com/images/RO399c2OSYhY7Cjsd0RJgt4sA4c.png?width=512&height=512"
+                                    class="avatar" alt="Avatar">
+                                <div><strong>Shivansh Tiwari</strong></div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card glass">
+                            <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Fun learning!</h4>
+                            <div class="quote">"Finally, a community where I actually learnt something and had fun in
+                                the process. Amazing Cohort!"</div>
+                            <div class="user-row mt-4">
+                                <img src="https://framerusercontent.com/images/Pht596bGOogp56VJLBFuaq2CQ.png?width=768&height=1024"
+                                    class="avatar" alt="Avatar">
+                                <div><strong>Abhilash KB</strong></div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card glass">
+                            <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Helped save time</h4>
+                            <div class="quote">"Being part of the no-code community has made a real difference in my
+                                role in real estate. It's helped me simplify tasks and handle clients better."</div>
+                            <div class="user-row mt-4">
+                                <img src="https://framerusercontent.com/images/4lNQaSIOhfRXnUbRnVvwkluUDrs.png?width=768&height=1024"
+                                    class="avatar" alt="Avatar">
+                                <div><strong>Smrithi</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Join Roadmap / Info -->
+        <section class="section join-roadmap" id="join">
+            <div class="container">
+                <div class="section-header text-center" data-animate="fade-up">
+                    <span class="badge">How to Join?</span>
+                    <h2>Become Part of the <span class="text-gradient">No-Code Community</span></h2>
+                </div>
+                <div class="roadmap-grid">
+                    <div class="roadmap-card glass" data-animate="fade-up" data-delay="100">
+                        <img src="https://framerusercontent.com/images/MwFC75RAWvAKdNZVjmnYXGj7MfI.png?width=320&height=320"
+                            alt="Step 1" class="mb-4 w-50">
+                        <h3>1. Fill the form</h3>
+                        <p>Get Started by Filling out your details to show your interest to join our community.</p>
+                    </div>
+                    <div class="roadmap-card glass" data-animate="fade-up" data-delay="300">
+                        <img src="https://framerusercontent.com/images/Bo8n2MS5ltPr4OZrKUMzs9To.png?width=320&height=320"
+                            alt="Step 2" class="mb-4 w-50">
+                        <h3>2. Explore Resources</h3>
+                        <p>Get Engaged by Joining discussions, ask questions, and start learning with like-minded peers.
+                        </p>
+                    </div>
+                    <div class="roadmap-card glass" data-animate="fade-up" data-delay="500">
+                        <img src="https://framerusercontent.com/images/xplBTzrBruO1btBTMHPdSCW3tU.png?width=320&height=320"
+                            alt="Step 3" class="mb-4 w-50">
+                        <h3>3. Connect & Build</h3>
+                        <p>Network and Collaborate by participating in community forums, attend meetups, and start
+                            building.</p>
+                    </div>
+                </div>
+
+                <div class="stats-bar glass flex-row justify-center gap-8 mt-8" data-animate="fade-up">
+                    <div class="stat-text"><strong>250+</strong> members live</div>
+                    <div class="stat-text">🤟 8 Communities</div>
+                    <div class="stat-text">Curated intent-based access</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="section faq-section" id="faq">
+            <div class="container">
+                <div class="section-header text-center" data-animate="fade-up">
+                    <span class="badge">Still Thinking</span>
+                    <h2>We’ve got you <span class="text-gradient">covered</span></h2>
+                    <p>We understand that joining a new community is a big decision. That’s why we’ve compiled answers
+                        to some of the most common questions our new members ask.</p>
+                </div>
+
+                <div class="accordion glass" data-animate="fade-up">
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h4>What is a No-Code Community?</h4>
+                            <span class="icon">+</span>
+                        </div>
+                        <div class="accordion-body">
+                            <p>A no-code community is a group of people who are passionate about creating technology
+                                solutions without writing traditional code. We focus on using tools and platforms that
+                                allow anyone to build apps, websites, and other digital products with little to no
+                                programming knowledge.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h4>Who Can Join This Community?</h4>
+                            <span class="icon">+</span>
+                        </div>
+                        <div class="accordion-body">
+                            <p>Anyone interested in no-code development is welcome! Whether you’re a complete beginner,
+                                a hobbyist, or a professional, you’ll find valuable resources and connections here.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h4>How Can I Get Started with No-Code?</h4>
+                            <span class="icon">+</span>
+                        </div>
+                        <div class="accordion-body">
+                            <p>We recommend starting with our curated resources and joining our introductory
+                                discussions. You’ll find tutorials, articles, and community support to help you get up
+                                to speed.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h4>Is There a Cost to Join?</h4>
+                            <span class="icon">+</span>
+                        </div>
+                        <div class="accordion-body">
+                            <p>Our community is free to join! As we grow, we may introduce premium features or events,
+                                but the core community will always remain accessible.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA banner -->
+        <section class="section pb-12">
+            <div class="container">
+                <div class="hero-gradient-card banner-box text-center glass flex-col align-center p-8 glow-box"
+                    data-animate="scale-up">
+                    <h2 class="mb-2">Collab with ABCD</h2>
+                    <p class="max-w-800 mx-auto mb-4">Looking to bring the future of AI and no-code to your campus?
+                        We’re on the hunt for visionary colleges and student leaders to collaborate, co-create, and grow
+                        with our community. Let’s build something game-changing—together.</p>
+                    <a href="mailto:abcd@ritz7.com" class="btn btn-primary btn-lg shine-effect">Contact Us Now</a>
                 </div>
             </div>
         </section>
@@ -160,9 +661,14 @@
     <footer class="footer" id="contact">
         <div class="container footer-container">
             <div class="footer-brand">
-                <a href="#" class="logo">ABCD<span class="dot">.</span></a>
-                <p>Empowering creators to build without limits.</p>
-                <div class="social-links">
+                <a href="#home" class="logo">
+                    <img src="logo.jpg" alt="ABCD Logo"
+                        style="height: 40px; width: auto; border-radius: 50%; filter: grayscale(1) brightness(2);">
+                </a>
+                <p class="mt-4">Empowering creators to build without limits. Discover the endless possibilities of
+                    no-code
+                    technology.</p>
+                <div class="social-links mt-4">
                     <a href="#" class="social-icon" aria-label="YouTube"><svg xmlns="http://www.w3.org/2000/svg"
                             width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -197,12 +703,24 @@
             </div>
             <div class="footer-links">
                 <div class="link-group">
-                    <h4>Company</h4>
+                    <h4>Community</h4>
                     <ul>
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#journey">Journey</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#automations">AI</a></li>
+                        <li><a href="#perks">Perks</a></li>
+                        <li><a href="#team">Team</a></li>
+                        <li><a href="#testimonials">Reviews</a></li>
+                        <li><a href="#join">Join</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="link-group">
+                    <h4>Contact</h4>
+                    <ul>
                         <li><a href="mailto:abcd@ritz7.com">abcd@ritz7.com</a></li>
                         <li><a href="tel:+917019986530">+91-701-998-6530</a></li>
+                        <li><a href="https://wa.me/message/RVQXUI35RJO4J1" target="_blank">WhatsApp Group</a></li>
                     </ul>
                 </div>
                 <div class="link-group">

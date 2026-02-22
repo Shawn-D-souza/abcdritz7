@@ -12,11 +12,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Mobile Menu Toggle
     const hamburger = document.querySelector('.hamburger');
     const navLinks = document.querySelector('.nav-links');
-    
+
     if (hamburger) {
         hamburger.addEventListener('click', () => {
             navLinks.classList.toggle('active');
-            
+
             // Animate hamburger lines
             const lines = hamburger.querySelectorAll('.line');
             if (navLinks.classList.contains('active')) {
@@ -43,16 +43,16 @@ document.addEventListener('DOMContentLoaded', () => {
             if (entry.isIntersecting) {
                 const element = entry.target;
                 const delay = element.getAttribute('data-delay') || 0;
-                
+
                 setTimeout(() => {
                     element.classList.add('is-visible');
-                    
+
                     // Trigger SVG animation when stats become visible
                     if (element.querySelector('.circle')) {
                         element.querySelector('.circle').style.animation = 'progress 2s ease-out forwards';
                     }
                 }, delay);
-                
+
                 obs.unobserve(element);
             }
         });
@@ -61,15 +61,56 @@ document.addEventListener('DOMContentLoaded', () => {
     const animatedElements = document.querySelectorAll('[data-animate]');
     animatedElements.forEach(el => observer.observe(el));
 
-    // 3. Interactive 3D tilt effect on main card
+    // 3. Interactive Buttery Smooth 3D tilt effect on main card
     const mainCard = document.querySelector('.main-card');
     if (mainCard) {
-        document.addEventListener('mousemove', (e) => {
-            // Only apply effect on larger screens
+        const tiltWrapper = mainCard.parentElement; // Stable hit-area wrapper
+        tiltWrapper.style.perspective = '1000px';
+
+        let currentX = 0;
+        let currentY = 0;
+        let targetX = 0;
+        let targetY = 0;
+        const easing = 0.08;
+
+        // The continuous render loop: handles both moving to mouse and returning to flat
+        const renderTilt = () => {
+            currentX += (targetX - currentX) * easing;
+            currentY += (targetY - currentY) * easing;
+
+            // Only update transform if there is rotation, else set exact 0s to prevent blur
+            if (Math.abs(currentX) > 0.01 || Math.abs(currentY) > 0.01) {
+                mainCard.style.transform = `perspective(1000px) rotateX(${currentX}deg) rotateY(${currentY}deg) scale3d(1.02, 1.02, 1.02)`;
+            } else if (targetX === 0 && targetY === 0) {
+                mainCard.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                currentX = 0; currentY = 0;
+            }
+
+            requestAnimationFrame(renderTilt);
+        };
+
+        renderTilt();
+
+        tiltWrapper.addEventListener('mousemove', (e) => {
             if (window.innerWidth > 1024) {
-                const xAxis = (window.innerWidth / 2 - e.pageX) / 40;
-                const yAxis = (window.innerHeight / 2 - e.pageY) / 40;
-                mainCard.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+                const rect = tiltWrapper.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                // Calculate target rotation (-15 to 15 degrees max)
+                targetX = ((y - centerY) / centerY) * -15;
+                targetY = ((x - centerX) / centerX) * 15;
+            }
+        });
+
+        tiltWrapper.addEventListener('mouseleave', () => {
+            if (window.innerWidth > 1024) {
+                // Let the math handle the smooth return! No CSS transitions needed
+                targetX = 0;
+                targetY = 0;
             }
         });
 
@@ -77,13 +118,15 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('resize', () => {
             if (window.innerWidth <= 1024) {
                 mainCard.style.transform = 'none';
+                targetX = 0; targetY = 0;
+                currentX = 0; currentY = 0;
             }
         });
     }
 
     // 4. Dynamic blob cursor follower (subtle glowing effect)
     // Only add on non-touch devices
-    if(window.matchMedia("(pointer: fine)").matches) {
+    if (window.matchMedia("(pointer: fine)").matches) {
         const cursorBlob = document.createElement('div');
         cursorBlob.classList.add('blob-bg');
         cursorBlob.style.width = '400px';
@@ -114,10 +157,10 @@ document.addEventListener('DOMContentLoaded', () => {
             // Ease towards target
             currentX += (targetX - currentX) * 0.1;
             currentY += (targetY - currentY) * 0.1;
-            
+
             cursorBlob.style.left = `${currentX}px`;
             cursorBlob.style.top = `${currentY}px`;
-            
+
             requestAnimationFrame(updateCursor);
         }
         updateCursor();
@@ -137,4 +180,52 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+});
+
+// ====== V2 Interactions ======
+
+// FAQ Accordion Logic
+document.addEventListener('DOMContentLoaded', () => {
+    const accordionItems = document.querySelectorAll('.accordion-item');
+
+    accordionItems.forEach(item => {
+        const header = item.querySelector('.accordion-header');
+
+        header.addEventListener('click', () => {
+            // Check if current is active
+            const isActive = item.classList.contains('active');
+
+            // Close all first
+            accordionItems.forEach(acc => acc.classList.remove('active'));
+
+            // Toggle current
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        });
+    });
+
+    // Make smooth scroll for local links slightly offset to account for navbar
+    document.querySelectorAll('.footer-links a[href^="#"], .nav-links a[href^="#"], .hero-cta a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                const headerOffset = 80;
+                const elementPosition = targetElement.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                });
+                // close mobile menu if open
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('active');
+            }
+        });
+    });
 });
