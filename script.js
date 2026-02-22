@@ -129,6 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.matchMedia("(pointer: fine)").matches) {
         const cursorBlob = document.createElement('div');
         cursorBlob.classList.add('blob-bg');
+        cursorBlob.style.animation = 'none';
         cursorBlob.style.width = '400px';
         cursorBlob.style.height = '400px';
         cursorBlob.style.background = 'radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(139, 92, 246, 0) 70%)';
