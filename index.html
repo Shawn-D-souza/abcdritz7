@@ -18,6 +18,7 @@
         media="(prefers-color-scheme: dark)">
 
     <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/feather-icons"></script>
 </head>
 
 <body>
@@ -41,7 +42,13 @@
                 <li><a href="#join">Join</a></li>
                 <li><a href="#faq">FAQ</a></li>
             </ul>
-            <a href="https://wa.me/message/RVQXUI35RJO4J1" target="_blank" class="btn btn-primary">Join Now</a>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <button id="theme-toggle" class="btn btn-secondary theme-toggle-btn" aria-label="Toggle Theme">
+                    <i data-feather="sun" class="icon-sun"></i>
+                    <i data-feather="moon" class="icon-moon" style="display: none;"></i>
+                </button>
+                <a href="https://wa.me/message/RVQXUI35RJO4J1" target="_blank" class="btn btn-primary">Join Now</a>
+            </div>
             <div class="hamburger">
                 <div class="line"></div>
                 <div class="line"></div>
@@ -106,8 +113,8 @@
                                     <svg viewBox="0 0 36 36" class="circular-chart">
                                         <defs>
                                             <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="0%">
-                                                <stop offset="0%" stop-color="#6366f1" />
-                                                <stop offset="100%" stop-color="#d946ef" />
+                                                <stop offset="0%" stop-color="#0756b1" />
+                                                <stop offset="100%" stop-color="#0ea5e9" />
                                             </linearGradient>
                                         </defs>
                                         <path class="circle-bg" d="M18 2.0845
