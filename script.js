@@ -234,6 +234,108 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // ====== V2 Interactions ======
 
+// Horizontal Timeline Scroll Logic
+document.addEventListener("DOMContentLoaded", () => {
+  const track = document.getElementById("htlTrack");
+  const railFill = document.getElementById("htlRailFill");
+  const progressFill = document.getElementById("htlProgressFill");
+  const scrollLeft = document.getElementById("htlScrollLeft");
+  const scrollRight = document.getElementById("htlScrollRight");
+
+  if (track) {
+    const rail = track.querySelector(".htl-rail");
+    const nodesContainer = track.querySelector(".htl-nodes");
+
+    // Size the rail to match the full content width
+    const sizeRail = () => {
+      if (rail && nodesContainer) {
+        rail.style.width = nodesContainer.scrollWidth + "px";
+      }
+    };
+    sizeRail();
+    window.addEventListener("resize", sizeRail);
+
+    // Update progress on scroll
+    const updateScroll = () => {
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (maxScroll <= 0) return;
+      const pct = (track.scrollLeft / maxScroll) * 100;
+      if (progressFill) progressFill.style.width = Math.min(pct, 100) + "%";
+
+      // Hide/show arrow hints
+      if (scrollLeft)
+        scrollLeft.style.opacity = track.scrollLeft > 20 ? "1" : "0.3";
+      if (scrollRight)
+        scrollRight.style.opacity =
+          track.scrollLeft < maxScroll - 20 ? "1" : "0.3";
+    };
+
+    track.addEventListener("scroll", updateScroll);
+    updateScroll();
+
+    // Arrow button click
+    const scrollAmt = 300;
+    if (scrollLeft) {
+      scrollLeft.addEventListener("click", () => {
+        track.scrollBy({ left: -scrollAmt, behavior: "smooth" });
+      });
+    }
+    if (scrollRight) {
+      scrollRight.addEventListener("click", () => {
+        track.scrollBy({ left: scrollAmt, behavior: "smooth" });
+      });
+    }
+
+    // Drag to scroll
+    let isDragging = false;
+    let startX = 0;
+    let scrollStart = 0;
+
+    track.addEventListener("mousedown", (e) => {
+      isDragging = true;
+      startX = e.pageX - track.offsetLeft;
+      scrollStart = track.scrollLeft;
+      track.classList.add("is-dragging");
+    });
+
+    track.addEventListener("mousemove", (e) => {
+      if (!isDragging) return;
+      e.preventDefault();
+      const x = e.pageX - track.offsetLeft;
+      const walk = (x - startX) * 1.5;
+      track.scrollLeft = scrollStart - walk;
+    });
+
+    const stopDrag = () => {
+      isDragging = false;
+      track.classList.remove("is-dragging");
+    };
+
+    track.addEventListener("mouseup", stopDrag);
+    track.addEventListener("mouseleave", stopDrag);
+
+    // Touch support
+    track.addEventListener(
+      "touchstart",
+      (e) => {
+        startX = e.touches[0].pageX - track.offsetLeft;
+        scrollStart = track.scrollLeft;
+      },
+      { passive: true },
+    );
+
+    track.addEventListener(
+      "touchmove",
+      (e) => {
+        const x = e.touches[0].pageX - track.offsetLeft;
+        const walk = (x - startX) * 1.5;
+        track.scrollLeft = scrollStart - walk;
+      },
+      { passive: true },
+    );
+  }
+});
+
 // FAQ Accordion Logic
 document.addEventListener("DOMContentLoaded", () => {
   const accordionItems = document.querySelectorAll(".accordion-item");

@@ -1082,90 +1082,321 @@ p {
   margin-bottom: 3rem;
 }
 
-/* Phase Grid / Journey Section */
-.phase-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 24px;
-  max-width: 1100px;
-  margin: 40px auto;
+/* ===== Horizontal Timeline (Journey) ===== */
+.htl-wrapper {
+  position: relative;
+  padding: 0 60px 32px;
+  margin-top: 40px;
+  user-select: none;
 }
 
-.phase-card {
+.htl-track {
+  overflow-x: auto;
+  overflow-y: visible;
   position: relative;
-  padding: 32px 24px;
+  padding: 20px 0 60px;
+  cursor: grab;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.htl-track::-webkit-scrollbar {
+  display: none;
+}
+
+.htl-track.is-dragging {
+  cursor: grabbing;
+}
+
+/* The horizontal rail line */
+.htl-rail {
+  position: absolute;
+  bottom: 82px;
+  left: 20px;
+  height: 4px;
+  background: var(--border-color);
+  border-radius: 4px;
+  z-index: 1;
+  /* Width is set dynamically via JS to match content */
+  right: 20px;
+  pointer-events: none;
+}
+
+.htl-rail-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 4px;
+  background: var(--gradient-1);
+  box-shadow: 0 0 12px rgba(7, 86, 177, 0.4);
+}
+
+/* Nodes container */
+.htl-nodes {
+  display: inline-flex;
+  gap: 16px;
+  position: relative;
+  z-index: 2;
+  padding: 0 20px;
+}
+
+/* Individual node column */
+.htl-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 260px;
+  max-width: 260px;
+  position: relative;
+}
+
+/* The card */
+.htl-card {
+  padding: 24px 20px;
   border-radius: var(--radius-lg);
-  background: var(--bg-card);
-  backdrop-filter: var(--blur-md);
-  -webkit-backdrop-filter: var(--blur-md);
-  border: 1px solid var(--border-color);
-  overflow: hidden;
-  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: default;
+  flex: 1;
   display: flex;
   flex-direction: column;
 }
 
-.phase-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+.htl-node:hover .htl-card {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 16px 48px rgba(7, 86, 177, 0.2);
   border-color: var(--primary);
 }
 
-.phase-card .phase-number {
-  position: absolute;
-  top: -10px;
-  right: 10px;
-  font-size: 7rem;
-  font-weight: 800;
-  line-height: 1;
-  color: var(--text-main);
-  opacity: 0.03;
-  pointer-events: none;
-  font-family: var(--font-heading);
-}
-
-[data-theme="light"] .phase-card .phase-number {
-  opacity: 0.05;
-}
-
-.phase-card .phase-icon {
-  font-size: 2.5rem;
-  margin-bottom: 20px;
+.htl-card-days {
   display: inline-block;
-  position: relative;
-  z-index: 2;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: rgba(7, 86, 177, 0.12);
+  color: var(--primary);
+  border: 1px solid rgba(7, 86, 177, 0.2);
+  align-self: flex-start;
+  margin-bottom: 14px;
 }
 
-.phase-card h3 {
-  font-size: 1.25rem;
+.htl-card-icon {
+  font-size: 2rem;
   margin-bottom: 12px;
-  color: var(--text-main);
-  position: relative;
-  z-index: 2;
 }
 
-.phase-card p {
-  font-size: 0.95rem;
+.htl-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  color: var(--text-main);
+  line-height: 1.3;
+}
+
+.htl-card p {
+  font-size: 0.88rem;
   color: var(--text-muted);
-  line-height: 1.6;
-  position: relative;
-  z-index: 2;
+  line-height: 1.55;
   flex: 1;
 }
 
-.phase-tag {
-  display: inline-block;
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  margin-bottom: 16px;
-  background: rgba(7, 86, 177, 0.1);
-  color: var(--primary);
-  align-self: flex-start;
+/* Vertical stem from card to dot */
+.htl-stem {
+  width: 2px;
+  height: 28px;
+  background: linear-gradient(to bottom, var(--border-color), var(--primary));
+  transition: background 0.3s ease;
+}
+
+.htl-node:hover .htl-stem {
+  background: linear-gradient(to bottom, var(--primary), var(--primary));
+  box-shadow: 0 0 8px rgba(7, 86, 177, 0.3);
+}
+
+/* The dot on the rail */
+.htl-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-dark);
+  border: 3px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   position: relative;
-  z-index: 2;
-  border: 1px solid rgba(7, 86, 177, 0.2);
+  z-index: 3;
+  transition: all 0.3s ease;
+}
+
+.htl-dot span {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-family: var(--font-heading);
+  transition: color 0.3s ease;
+}
+
+.htl-node:hover .htl-dot {
+  border-color: var(--primary);
+  background: var(--primary);
+  box-shadow: 0 0 20px rgba(7, 86, 177, 0.5), 0 0 40px rgba(7, 86, 177, 0.2);
+  transform: scale(1.15);
+}
+
+.htl-node:hover .htl-dot span {
+  color: #fff;
+}
+
+/* Phase label below dot */
+.htl-label {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+
+.htl-node:hover .htl-label {
+  color: var(--primary);
+}
+
+/* Scroll hint arrows */
+.htl-scroll-hint {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  backdrop-filter: var(--blur-md);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+  color: var(--text-muted);
+}
+
+.htl-scroll-hint:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(7, 86, 177, 0.4);
+}
+
+.htl-scroll-hint--left {
+  left: 8px;
+}
+
+.htl-scroll-hint--right {
+  right: 8px;
+}
+
+/* Bottom mini progress bar */
+.htl-progress-bar {
+  width: 200px;
+  height: 4px;
+  background: var(--border-color);
+  border-radius: 4px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.htl-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--gradient-1);
+  border-radius: 4px;
+  transition: width 0.1s ease-out;
+}
+
+/* Pulse animation on the last dot to signal current */
+.htl-node:last-child .htl-dot::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  animation: htl-pulse 2s ease-out infinite;
+}
+
+@keyframes htl-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* Light mode adjustments */
+[data-theme="light"] .htl-dot {
+  background: #fff;
+}
+
+[data-theme="light"] .htl-node:hover .htl-dot {
+  background: var(--primary);
+}
+
+[data-theme="light"] .htl-scroll-hint {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Responsive - smaller cards on mobile */
+@media (max-width: 768px) {
+  .htl-wrapper {
+    padding: 0 40px 24px;
+  }
+
+  .htl-node {
+    min-width: 220px;
+    max-width: 220px;
+  }
+
+  .htl-scroll-hint {
+    width: 36px;
+    height: 36px;
+  }
+
+  .htl-scroll-hint--left {
+    left: 2px;
+  }
+
+  .htl-scroll-hint--right {
+    right: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .htl-wrapper {
+    padding: 0 32px 20px;
+  }
+
+  .htl-node {
+    min-width: 200px;
+    max-width: 200px;
+  }
+
+  .htl-card {
+    padding: 18px 14px;
+  }
+
+  .htl-card h3 {
+    font-size: 1rem;
+  }
+
+  .htl-card p {
+    font-size: 0.82rem;
+  }
 }
 
 /* Hero Gradient Card (Current Series & Banner) */
