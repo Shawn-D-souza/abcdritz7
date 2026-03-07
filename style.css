@@ -1082,58 +1082,90 @@ p {
   margin-bottom: 3rem;
 }
 
-/* Timeline / Journey Section */
-.timeline {
-  position: relative;
-  max-width: 1000px;
+/* Phase Grid / Journey Section */
+.phase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  max-width: 1100px;
   margin: 40px auto;
 }
 
-.timeline-content {
+.phase-card {
+  position: relative;
+  padding: 32px 24px;
   border-radius: var(--radius-lg);
-  padding: 30px;
-  background: var(--bg-panel);
+  background: var(--bg-card);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
   border: 1px solid var(--border-color);
-  transition: var(--transition);
-}
-
-.timeline-content:hover {
-  border-color: var(--primary);
-  transform: translateY(-5px);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
-}
-
-.timeline-content.reverse {
-  flex-direction: row-reverse;
-}
-
-.timeline .img-content {
-  width: 45%;
-  border-radius: var(--radius-md);
   overflow: hidden;
-}
-
-.timeline .img-content img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.timeline-content:hover .img-content img {
-  transform: scale(1.05);
-}
-
-.timeline .text-content {
-  width: 55%;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
   display: flex;
   flex-direction: column;
-  justify-content: center;
 }
 
-.timeline .text-content h3 {
-  font-size: 1.8rem;
-  margin-bottom: 1rem;
+.phase-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border-color: var(--primary);
+}
+
+.phase-card .phase-number {
+  position: absolute;
+  top: -10px;
+  right: 10px;
+  font-size: 7rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-main);
+  opacity: 0.03;
+  pointer-events: none;
+  font-family: var(--font-heading);
+}
+
+[data-theme="light"] .phase-card .phase-number {
+  opacity: 0.05;
+}
+
+.phase-card .phase-icon {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  display: inline-block;
+  position: relative;
+  z-index: 2;
+}
+
+.phase-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+  color: var(--text-main);
+  position: relative;
+  z-index: 2;
+}
+
+.phase-card p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  position: relative;
+  z-index: 2;
+  flex: 1;
+}
+
+.phase-tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  background: rgba(7, 86, 177, 0.1);
+  color: var(--primary);
+  align-self: flex-start;
+  position: relative;
+  z-index: 2;
+  border: 1px solid rgba(7, 86, 177, 0.2);
 }
 
 /* Hero Gradient Card (Current Series & Banner) */
@@ -1490,5 +1522,168 @@ ul.check-list .checkmark {
     text-align: center;
     gap: 1rem;
     border-radius: var(--radius-md);
+  }
+}
+
+/* Chatbot Styles */
+.chatbot-toggle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--gradient-1);
+  color: white;
+  border: none;
+  box-shadow: var(--shadow-glow);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: transform 0.3s ease;
+}
+
+.chatbot-toggle:hover {
+  transform: scale(1.1);
+}
+
+.chatbot-widget {
+  position: fixed;
+  bottom: 100px;
+  right: 24px;
+  width: 350px;
+  height: 450px;
+  background: var(--bg-card);
+  backdrop-filter: var(--blur-lg);
+  -webkit-backdrop-filter: var(--blur-lg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.chatbot-widget.active {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0);
+}
+
+.chatbot-header {
+  padding: 16px 20px;
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chatbot-header h4 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.chatbot-close {
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--text-muted);
+}
+
+.chatbot-close:hover {
+  color: var(--text-main);
+}
+
+.chatbot-body {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-msg {
+  max-width: 85%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.chat-msg.bot {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+[data-theme="light"] .chat-msg.bot {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.chat-msg.user {
+  background: var(--primary);
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.chatbot-footer {
+  padding: 16px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  gap: 8px;
+}
+
+.chatbot-footer input {
+  flex: 1;
+  background: var(--bg-icon-box);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 10px 16px;
+  border-radius: 20px;
+  outline: none;
+}
+
+[data-theme="light"] .chatbot-footer input {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.chatbot-footer button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.chatbot-footer button:hover {
+  background: var(--secondary);
+}
+
+@media (max-width: 480px) {
+  .chatbot-widget {
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .chatbot-toggle {
+    bottom: 16px;
+    right: 16px;
   }
 }

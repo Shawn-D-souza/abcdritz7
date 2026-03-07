@@ -283,4 +283,53 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
     });
+
+  // Chatbot Toggle Logic
+  const chatbotToggle = document.getElementById("chatbotToggle");
+  const chatbotWidget = document.getElementById("chatbotWidget");
+  const chatbotClose = document.getElementById("chatbotClose");
+  const chatInput = document.getElementById("chatInput");
+  const chatSend = document.getElementById("chatSend");
+  const chatbotBody = document.getElementById("chatbotBody");
+
+  if (chatbotToggle && chatbotWidget) {
+    const toggleChatbot = () => {
+      chatbotWidget.classList.toggle("active");
+    };
+
+    chatbotToggle.addEventListener("click", toggleChatbot);
+    chatbotClose.addEventListener("click", toggleChatbot);
+
+    // Simple chat interaction
+    const sendMessage = () => {
+      const text = chatInput.value.trim();
+      if (!text) return;
+
+      // Add user message
+      const userMsg = document.createElement("div");
+      userMsg.className = "chat-msg user";
+      userMsg.textContent = text;
+      chatbotBody.appendChild(userMsg);
+
+      chatInput.value = "";
+      chatbotBody.scrollTop = chatbotBody.scrollHeight;
+
+      // Simulate bot reply
+      setTimeout(() => {
+        const botMsg = document.createElement("div");
+        botMsg.className = "chat-msg bot";
+        botMsg.textContent =
+          "Thanks for asking! As a demo bot, I don't have real answers right now. Subscribe to our newsletter to stay tuned!";
+        chatbotBody.appendChild(botMsg);
+        chatbotBody.scrollTop = chatbotBody.scrollHeight;
+      }, 800);
+    };
+
+    chatSend.addEventListener("click", sendMessage);
+    chatInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        sendMessage();
+      }
+    });
+  }
 });
